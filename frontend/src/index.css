@@ -1,0 +1,221 @@
+:root {
+  /* Official RESQ-SYNC Palette */
+  --navy-primary: #123b5d;
+  --navy-dark: #0f263b;
+  --teal: #168b80;
+  --teal-dark: #117067;
+  --amber: #e6a23c;
+  --emergency-red: #c83d43;
+  --bg-light: #f4f7fa;
+  --white: #ffffff;
+
+  /* Supporting Neutrals & Semantic Tokens */
+  --navy-950: #0f263b;
+  --navy-900: #123b5d;
+  --navy-800: #1a4971;
+  --navy-700: #235987;
+  --slate-900: #102132;
+  --slate-700: #334a60;
+  --slate-600: #4c6278;
+  --slate-500: #667c91;
+  --grey-300: #cbd5e1;
+  --grey-200: #dce4ec;
+  --grey-100: #f4f7fa;
+  --grey-50: #f9fbfd;
+
+  --teal-600: #168b80;
+  --teal-700: #117067;
+  --cyan-500: #168b80;
+  --cyan-400: #35b4a7;
+
+  --alert-red: #c83d43;
+  --alert-red-soft: rgba(200, 61, 67, 0.12);
+  --alert-red-border: rgba(200, 61, 67, 0.35);
+
+  --amber-soft: rgba(230, 162, 60, 0.14);
+  --amber-border: rgba(230, 162, 60, 0.4);
+  --teal-soft: rgba(22, 139, 128, 0.12);
+  --teal-border: rgba(22, 139, 128, 0.35);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --container-max: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 38, 59, 0.06);
+  --shadow-md: 0 6px 18px rgba(15, 38, 59, 0.08);
+  --shadow-lg: 0 14px 32px rgba(15, 38, 59, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--slate-900);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.section-header--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--navy-dark);
+  margin-bottom: 14px;
+}
+
+.section-subtitle {
+  font-size: 1.02rem;
+  color: var(--slate-600);
+  line-height: 1.65;
+}
+
+/* Reusable Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.83rem;
+}
+
+.btn-primary {
+  background-color: var(--teal);
+  color: var(--white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--teal-dark);
+}
+
+.btn-navy {
+  background-color: var(--navy-primary);
+  color: var(--white);
+}
+
+.btn-navy:hover:not(:disabled) {
+  background-color: var(--navy-dark);
+}
+
+.btn-danger {
+  background-color: var(--emergency-red);
+  color: var(--white);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #a92f35;
+}
+
+.btn-secondary-dark {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-secondary-dark:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.btn-outline {
+  background-color: var(--white);
+  color: var(--navy-primary);
+  border-color: var(--grey-300);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--bg-light);
+  border-color: var(--navy-primary);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+}
